@@ -1,13 +1,10 @@
-/* eslint-disable jsx-a11y/anchor-is-valid */
 import Avatar from "@mui/joy/Avatar";
 import Box from "@mui/joy/Box";
 import Button from "@mui/joy/Button";
 import Checkbox from "@mui/joy/Checkbox";
-import Chip from "@mui/joy/Chip";
 import Divider from "@mui/joy/Divider";
 import Dropdown from "@mui/joy/Dropdown";
 import FormControl from "@mui/joy/FormControl";
-import FormLabel from "@mui/joy/FormLabel";
 import IconButton, { iconButtonClasses } from "@mui/joy/IconButton";
 import Input from "@mui/joy/Input";
 import Link from "@mui/joy/Link";
@@ -20,15 +17,11 @@ import ModalDialog from "@mui/joy/ModalDialog";
 import Option from "@mui/joy/Option";
 import Select from "@mui/joy/Select";
 import Sheet from "@mui/joy/Sheet";
-import { ColorPaletteProp } from "@mui/joy/styles";
 import Table from "@mui/joy/Table";
 import Typography from "@mui/joy/Typography";
 import * as React from "react";
 
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
-import AutorenewRoundedIcon from "@mui/icons-material/AutorenewRounded";
-import BlockIcon from "@mui/icons-material/Block";
-import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
@@ -253,8 +246,6 @@ function RowMenu() {
       </MenuButton>
       <Menu size="sm" sx={{ minWidth: 140 }}>
         <MenuItem>Edit</MenuItem>
-        <MenuItem>Rename</MenuItem>
-        <MenuItem>Move</MenuItem>
         <Divider />
         <MenuItem color="danger">Delete</MenuItem>
       </Menu>
@@ -268,37 +259,21 @@ export default function NoticeTable() {
   const renderFilters = () => (
     <React.Fragment>
       <FormControl size="sm">
-        <FormLabel>Status</FormLabel>
         <Select
           size="sm"
-          placeholder="Filter by status"
+          placeholder="Filter by time"
           slotProps={{ button: { sx: { whiteSpace: "nowrap" } } }}
         >
-          <Option value="paid">Paid</Option>
-          <Option value="pending">Pending</Option>
-          <Option value="refunded">Refunded</Option>
-          <Option value="cancelled">Cancelled</Option>
+          <Option value="all">All</Option>
+          <Option value="last_month">Last Month</Option>
+          <Option value="last_3_month">Last 3 Month</Option>
         </Select>
       </FormControl>
       <FormControl size="sm">
-        <FormLabel>Category</FormLabel>
-        <Select size="sm" placeholder="All">
+        <Select size="sm" placeholder="Filter by status">
           <Option value="all">All</Option>
-          <Option value="refund">Refund</Option>
-          <Option value="purchase">Purchase</Option>
-          <Option value="debit">Debit</Option>
-        </Select>
-      </FormControl>
-      <FormControl size="sm">
-        <FormLabel>Customer</FormLabel>
-        <Select size="sm" placeholder="All">
-          <Option value="all">All</Option>
-          <Option value="olivia">Olivia Rhye</Option>
-          <Option value="steve">Steve Hampton</Option>
-          <Option value="ciaran">Ciaran Murray</Option>
-          <Option value="marina">Marina Macdonald</Option>
-          <Option value="charles">Charles Fulton</Option>
-          <Option value="jay">Jay Hoper</Option>
+          <Option value="refund">Published</Option>
+          <Option value="purchase">Drafted</Option>
         </Select>
       </FormControl>
     </React.Fragment>
@@ -326,9 +301,6 @@ export default function NoticeTable() {
         <Modal open={open} onClose={() => setOpen(false)}>
           <ModalDialog aria-labelledby="filter-modal" layout="fullscreen">
             <ModalClose />
-            <Typography id="filter-modal" level="h2">
-              Filters
-            </Typography>
             <Divider sx={{ my: 2 }} />
             <Sheet sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
               {renderFilters()}
@@ -339,29 +311,6 @@ export default function NoticeTable() {
           </ModalDialog>
         </Modal>
       </Sheet>
-      <Box
-        className="SearchAndFilters-tabletUp"
-        sx={{
-          borderRadius: "sm",
-          py: 2,
-          display: { xs: "none", sm: "flex" },
-          flexWrap: "wrap",
-          gap: 1.5,
-          "& > *": {
-            minWidth: { xs: "120px", md: "160px" },
-          },
-        }}
-      >
-        <FormControl sx={{ flex: 1 }} size="sm">
-          <FormLabel>Search for order</FormLabel>
-          <Input
-            size="sm"
-            placeholder="Search"
-            startDecorator={<SearchIcon />}
-          />
-        </FormControl>
-        {renderFilters()}
-      </Box>
       <Sheet
         className="OrderTableContainer"
         variant="outlined"
@@ -374,6 +323,24 @@ export default function NoticeTable() {
           minHeight: 0,
         }}
       >
+        <div
+          style={{
+            width: "100%",
+            display: "flex",
+            textAlign: "center",
+            padding: "12px 6px",
+            gap: 6,
+          }}
+        >
+          <FormControl sx={{ flex: 1 }} size="sm">
+            <Input
+              size="sm"
+              placeholder="Search"
+              startDecorator={<SearchIcon />}
+            />
+          </FormControl>
+          {renderFilters()}
+        </div>
         <Table
           aria-labelledby="tableTitle"
           stickyHeader
@@ -412,13 +379,14 @@ export default function NoticeTable() {
                   sx={{ verticalAlign: "text-bottom" }}
                 />
               </th>
-              <th style={{ width: 120, padding: "12px 6px" }}>
+              <th style={{ width: 400, padding: "12px 6px" }}>Invoice</th>
+              <th style={{ width: 90, padding: "12px 6px" }}>
                 <Link
+                  onClick={() => setOrder(order === "asc" ? "desc" : "asc")}
+                  endDecorator={<ArrowDropDownIcon />}
                   underline="none"
                   color="primary"
                   component="button"
-                  onClick={() => setOrder(order === "asc" ? "desc" : "asc")}
-                  endDecorator={<ArrowDropDownIcon />}
                   sx={[
                     {
                       fontWeight: "lg",
@@ -433,13 +401,11 @@ export default function NoticeTable() {
                       : { "& svg": { transform: "rotate(180deg)" } },
                   ]}
                 >
-                  Invoice
+                  Date
                 </Link>
               </th>
-              <th style={{ width: 140, padding: "12px 6px" }}>Date</th>
-              <th style={{ width: 140, padding: "12px 6px" }}>Status</th>
-              <th style={{ width: 240, padding: "12px 6px" }}>Customer</th>
-              <th style={{ width: 140, padding: "12px 6px" }}> </th>
+              <th style={{ width: 160, padding: "12px 6px" }}>Published By</th>
+              <th style={{ width: 40, padding: "12px 6px" }}> </th>
             </tr>
           </thead>
           <tbody>
@@ -467,28 +433,7 @@ export default function NoticeTable() {
                 <td>
                   <Typography level="body-xs">{row.date}</Typography>
                 </td>
-                <td>
-                  <Chip
-                    variant="soft"
-                    size="sm"
-                    startDecorator={
-                      {
-                        Paid: <CheckRoundedIcon />,
-                        Refunded: <AutorenewRoundedIcon />,
-                        Cancelled: <BlockIcon />,
-                      }[row.status]
-                    }
-                    color={
-                      {
-                        Paid: "success",
-                        Refunded: "neutral",
-                        Cancelled: "danger",
-                      }[row.status] as ColorPaletteProp
-                    }
-                  >
-                    {row.status}
-                  </Chip>
-                </td>
+
                 <td>
                   <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}>
                     <Avatar size="sm">{row.customer.initial}</Avatar>
@@ -504,9 +449,6 @@ export default function NoticeTable() {
                 </td>
                 <td>
                   <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}>
-                    <Link level="body-xs" component="button">
-                      Download
-                    </Link>
                     <RowMenu />
                   </Box>
                 </td>

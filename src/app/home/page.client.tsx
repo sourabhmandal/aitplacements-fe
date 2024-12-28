@@ -1,6 +1,6 @@
 "use client";
 import ChevronRightRoundedIcon from "@mui/icons-material/ChevronRightRounded";
-import DownloadRoundedIcon from "@mui/icons-material/DownloadRounded";
+import EditNoteIcon from "@mui/icons-material/EditNote";
 import HomeRoundedIcon from "@mui/icons-material/HomeRounded";
 import { Box, Breadcrumbs, Button, Link, Typography } from "@mui/joy";
 import Header from "../../components/home/Header";
@@ -50,26 +50,15 @@ export default function DashboardClientPage() {
             >
               <HomeRoundedIcon />
             </Link>
-            <Link
-              underline="hover"
-              color="neutral"
-              href="#some-link"
-              sx={{ fontSize: 12, fontWeight: 500 }}
-            >
-              Dashboard
-            </Link>
             <Typography color="primary" sx={{ fontWeight: 500, fontSize: 12 }}>
-              Orders
+              Notices
             </Typography>
           </Breadcrumbs>
-          <Button
-            color="primary"
-            startDecorator={<DownloadRoundedIcon />}
-            size="sm"
-          >
-            Download PDF
+          <Button color="primary" startDecorator={<EditNoteIcon />} size="sm">
+            Create Notice
           </Button>
         </Box>
+        <Box sx={{ my: 1 }}></Box>
         <NoticeTable />
         {/* <OrderList /> */}
       </Box>

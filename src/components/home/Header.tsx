@@ -16,7 +16,6 @@ export default function Header() {
         zIndex: 9995,
         p: 1,
         gap: 1,
-        borderBottom: "1px solid",
         borderColor: "background.level1",
         boxShadow: "sm",
       }}
