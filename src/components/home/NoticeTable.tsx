@@ -1,16 +1,13 @@
+import AttachEmailIcon from "@mui/icons-material/AttachEmail";
 import Avatar from "@mui/joy/Avatar";
 import Box from "@mui/joy/Box";
 import Button from "@mui/joy/Button";
 import Checkbox from "@mui/joy/Checkbox";
 import Divider from "@mui/joy/Divider";
-import Dropdown from "@mui/joy/Dropdown";
 import FormControl from "@mui/joy/FormControl";
-import IconButton, { iconButtonClasses } from "@mui/joy/IconButton";
+import IconButton from "@mui/joy/IconButton";
 import Input from "@mui/joy/Input";
 import Link from "@mui/joy/Link";
-import Menu from "@mui/joy/Menu";
-import MenuButton from "@mui/joy/MenuButton";
-import MenuItem from "@mui/joy/MenuItem";
 import Modal from "@mui/joy/Modal";
 import ModalClose from "@mui/joy/ModalClose";
 import ModalDialog from "@mui/joy/ModalDialog";
@@ -22,11 +19,12 @@ import Typography from "@mui/joy/Typography";
 import * as React from "react";
 
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
+import DeleteIcon from "@mui/icons-material/Delete";
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
-import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
-import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
-import MoreHorizRoundedIcon from "@mui/icons-material/MoreHorizRounded";
 import SearchIcon from "@mui/icons-material/Search";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+
+import { Tooltip } from "@mui/joy";
 
 const rows = [
   {
@@ -235,23 +233,6 @@ function getComparator<Key extends keyof any>(
     : (a, b) => -descendingComparator(a, b, orderBy);
 }
 
-function RowMenu() {
-  return (
-    <Dropdown>
-      <MenuButton
-        slots={{ root: IconButton }}
-        slotProps={{ root: { variant: "plain", color: "neutral", size: "sm" } }}
-      >
-        <MoreHorizRoundedIcon />
-      </MenuButton>
-      <Menu size="sm" sx={{ minWidth: 140 }}>
-        <MenuItem>Edit</MenuItem>
-        <Divider />
-        <MenuItem color="danger">Delete</MenuItem>
-      </Menu>
-    </Dropdown>
-  );
-}
 export default function NoticeTable() {
   const [order, setOrder] = React.useState<Order>("desc");
   const [selected, setSelected] = React.useState<readonly string[]>([]);
@@ -380,33 +361,66 @@ export default function NoticeTable() {
                   sx={{ verticalAlign: "text-bottom" }}
                 />
               </th>
-              <th style={{ width: 400, padding: "12px 6px" }}>Notice</th>
-              <th style={{ width: 90, padding: "12px 6px" }}>
-                <Link
-                  onClick={() => setOrder(order === "asc" ? "desc" : "asc")}
-                  endDecorator={<ArrowDropDownIcon />}
-                  underline="none"
-                  color="primary"
-                  component="button"
-                  sx={[
-                    {
-                      fontWeight: "lg",
-                      "& svg": {
-                        transition: "0.2s",
-                        transform:
-                          order === "desc" ? "rotate(0deg)" : "rotate(180deg)",
-                      },
-                    },
-                    order === "desc"
-                      ? { "& svg": { transform: "rotate(0deg)" } }
-                      : { "& svg": { transform: "rotate(180deg)" } },
-                  ]}
-                >
-                  Date
-                </Link>
+              <th style={{ width: 480, padding: "12px 6px" }}>
+                {selected.length > 0 ? (
+                  <Typography>{selected.length} selected</Typography>
+                ) : (
+                  "Notice"
+                )}
               </th>
-              <th style={{ width: 160, padding: "12px 6px" }}>Published By</th>
-              <th style={{ width: 40, padding: "12px 6px" }}> </th>
+              <th style={{ width: 90, padding: "12px 6px" }}>
+                {selected.length == 0 && (
+                  <Link
+                    onClick={() => setOrder(order === "asc" ? "desc" : "asc")}
+                    endDecorator={<ArrowDropDownIcon />}
+                    underline="none"
+                    color="primary"
+                    component="button"
+                    sx={[
+                      {
+                        fontWeight: "lg",
+                        "& svg": {
+                          transition: "0.2s",
+                          transform:
+                            order === "desc"
+                              ? "rotate(0deg)"
+                              : "rotate(180deg)",
+                        },
+                      },
+                      order === "desc"
+                        ? { "& svg": { transform: "rotate(0deg)" } }
+                        : { "& svg": { transform: "rotate(180deg)" } },
+                    ]}
+                  >
+                    Date
+                  </Link>
+                )}
+              </th>
+              <th
+                style={{
+                  width: 160,
+                  padding: selected.length == 0 ? "12px 6px" : "",
+                }}
+              >
+                {selected.length > 0 ? (
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      my: "auto",
+                      justifyContent: "flex-end",
+                    }}
+                  >
+                    <Tooltip title="Delete">
+                      <IconButton size="sm" color="danger" variant="solid">
+                        <DeleteIcon />
+                      </IconButton>
+                    </Tooltip>
+                  </Box>
+                ) : (
+                  "Published By"
+                )}
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -429,7 +443,19 @@ export default function NoticeTable() {
                   />
                 </td>
                 <td>
-                  <Typography level="body-xs">{row.id}</Typography>
+                  <Typography level="title-sm" color="primary">
+                    {row.id}
+                  </Typography>
+                  <Box display={"flex"} alignItems={"center"} gap={1}>
+                    <Box display={"flex"} alignItems={"center"} gap={0.2}>
+                      <VisibilityIcon />
+                      <Typography level="body-sm">{3}</Typography>
+                    </Box>
+                    <Box display={"flex"} alignItems={"center"} gap={0.2}>
+                      <AttachEmailIcon />
+                      <Typography level="body-sm">{3}</Typography>
+                    </Box>
+                  </Box>
                 </td>
                 <td>
                   <Typography level="body-xs">{row.date}</Typography>
@@ -448,58 +474,11 @@ export default function NoticeTable() {
                     </div>
                   </Box>
                 </td>
-                <td>
-                  <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}>
-                    <RowMenu />
-                  </Box>
-                </td>
               </tr>
             ))}
           </tbody>
         </Table>
       </Sheet>
-      <Box
-        className="Pagination-laptopUp"
-        sx={{
-          pt: 2,
-          gap: 1,
-          [`& .${iconButtonClasses.root}`]: { borderRadius: "50%" },
-          display: {
-            xs: "none",
-            sm: "flex",
-          },
-        }}
-      >
-        <Button
-          size="sm"
-          variant="outlined"
-          color="neutral"
-          startDecorator={<KeyboardArrowLeftIcon />}
-        >
-          Previous
-        </Button>
-
-        <Box sx={{ flex: 1 }} />
-        {["1", "2", "3", "…", "8", "9", "10"].map((page) => (
-          <IconButton
-            key={page}
-            size="sm"
-            variant={Number(page) ? "outlined" : "plain"}
-            color="neutral"
-          >
-            {page}
-          </IconButton>
-        ))}
-        <Box sx={{ flex: 1 }} />
-        <Button
-          size="sm"
-          variant="outlined"
-          color="neutral"
-          endDecorator={<KeyboardArrowRightIcon />}
-        >
-          Next
-        </Button>
-      </Box>
     </React.Fragment>
   );
 }

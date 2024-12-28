@@ -1,11 +1,13 @@
 import BrightnessAutoRoundedIcon from "@mui/icons-material/BrightnessAutoRounded";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
+import EventIcon from "@mui/icons-material/Event";
 import GroupRoundedIcon from "@mui/icons-material/GroupRounded";
 import HomeRoundedIcon from "@mui/icons-material/HomeRounded";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded";
 import QuestionAnswerRoundedIcon from "@mui/icons-material/QuestionAnswerRounded";
 import SettingsRoundedIcon from "@mui/icons-material/SettingsRounded";
+import VideoLibraryIcon from "@mui/icons-material/VideoLibrary";
 import Avatar from "@mui/joy/Avatar";
 import Box from "@mui/joy/Box";
 import Button from "@mui/joy/Button";
@@ -150,6 +152,14 @@ export default function Sidebar() {
             </ListItemButton>
           </ListItem>
           <ListItem>
+            <ListItemButton>
+              <EventIcon />
+              <ListItemContent>
+                <Typography level="title-sm">Calender</Typography>
+              </ListItemContent>
+            </ListItemButton>
+          </ListItem>
+          <ListItem>
             <ListItemButton
               role="menuitem"
               component="a"
@@ -168,7 +178,7 @@ export default function Sidebar() {
             <Toggler
               renderToggle={({ open, setOpen }) => (
                 <ListItemButton onClick={() => setOpen(!open)}>
-                  <GroupRoundedIcon />
+                  <VideoLibraryIcon />
                   <ListItemContent>
                     <Typography level="title-sm">Student Resources</Typography>
                   </ListItemContent>
@@ -205,6 +215,14 @@ export default function Sidebar() {
               </List>
             </Toggler>
           </ListItem>
+          <ListItem>
+            <ListItemButton>
+              <GroupRoundedIcon />
+              <ListItemContent>
+                <Typography level="title-sm">Users</Typography>
+              </ListItemContent>
+            </ListItemButton>
+          </ListItem>
         </List>
         <List
           size="sm"
@@ -234,13 +252,14 @@ export default function Sidebar() {
             direction="row"
             sx={{ justifyContent: "space-between", alignItems: "center" }}
           >
-            <Typography level="title-sm">Used space</Typography>
+            <Typography level="title-sm">Announcements</Typography>
             <IconButton size="sm">
               <CloseRoundedIcon />
             </IconButton>
           </Stack>
           <Typography level="body-xs">
-            Your team has used 80% of your available space. Need more?
+            We are soon launching our mobile app for Android and iOS. Stay
+            tuned!
           </Typography>
           <LinearProgress
             variant="outlined"
@@ -249,7 +268,10 @@ export default function Sidebar() {
             sx={{ my: 1 }}
           />
           <Button size="sm" variant="solid">
-            Upgrade plan
+            Download For Android
+          </Button>
+          <Button size="sm" variant="outlined">
+            Download For iOS
           </Button>
         </Card>
       </Box>
