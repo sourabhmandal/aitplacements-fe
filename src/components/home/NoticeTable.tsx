@@ -282,7 +282,7 @@ export default function NoticeTable() {
     <React.Fragment>
       <Sheet
         className="SearchAndFilters-mobile"
-        sx={{ display: { xs: "flex", sm: "none" }, my: 1, gap: 1 }}
+        sx={{ display: { xs: "flex", md: "none" }, my: 1 }}
       >
         <Input
           size="sm"
@@ -311,9 +311,28 @@ export default function NoticeTable() {
           </ModalDialog>
         </Modal>
       </Sheet>
+      <Box
+        sx={{
+          width: "100%",
+          display: { xs: "none", md: "flex" },
+          textAlign: "center",
+          padding: "12px 6px",
+          gap: { xs: 1 },
+        }}
+      >
+        <FormControl sx={{ flex: 1 }} size="sm">
+          <Input
+            size="sm"
+            placeholder="Search"
+            startDecorator={<SearchIcon />}
+          />
+        </FormControl>
+        {renderFilters()}
+      </Box>
+
       <Sheet
         className="OrderTableContainer"
-        variant="outlined"
+        variant="plain"
         sx={{
           display: { xs: "none", sm: "initial" },
           width: "100%",
@@ -323,24 +342,6 @@ export default function NoticeTable() {
           minHeight: 0,
         }}
       >
-        <div
-          style={{
-            width: "100%",
-            display: "flex",
-            textAlign: "center",
-            padding: "12px 6px",
-            gap: 6,
-          }}
-        >
-          <FormControl sx={{ flex: 1 }} size="sm">
-            <Input
-              size="sm"
-              placeholder="Search"
-              startDecorator={<SearchIcon />}
-            />
-          </FormControl>
-          {renderFilters()}
-        </div>
         <Table
           aria-labelledby="tableTitle"
           stickyHeader
@@ -379,7 +380,7 @@ export default function NoticeTable() {
                   sx={{ verticalAlign: "text-bottom" }}
                 />
               </th>
-              <th style={{ width: 400, padding: "12px 6px" }}>Invoice</th>
+              <th style={{ width: 400, padding: "12px 6px" }}>Notice</th>
               <th style={{ width: 90, padding: "12px 6px" }}>
                 <Link
                   onClick={() => setOrder(order === "asc" ? "desc" : "asc")}
@@ -465,7 +466,7 @@ export default function NoticeTable() {
           [`& .${iconButtonClasses.root}`]: { borderRadius: "50%" },
           display: {
             xs: "none",
-            md: "flex",
+            sm: "flex",
           },
         }}
       >

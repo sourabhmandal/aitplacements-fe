@@ -16,7 +16,7 @@ export default function DashboardClientPage() {
         component="main"
         className="MainContent"
         sx={{
-          px: { xs: 1, md: 6 },
+          px: { xs: 1 },
           pb: 4,
           flex: 1,
           display: "flex",
@@ -58,7 +58,6 @@ export default function DashboardClientPage() {
             Create Notice
           </Button>
         </Box>
-        <Box sx={{ my: 1 }}></Box>
         <NoticeTable />
         {/* <OrderList /> */}
       </Box>
