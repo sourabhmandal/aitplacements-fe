@@ -180,7 +180,7 @@ export default function Sidebar() {
                 <ListItemButton onClick={() => setOpen(!open)}>
                   <VideoLibraryIcon />
                   <ListItemContent>
-                    <Typography level="title-sm">Student Resources</Typography>
+                    <Typography level="title-sm">Resources</Typography>
                   </ListItemContent>
                   <KeyboardArrowDownIcon
                     sx={[

@@ -1,4 +1,5 @@
 import AttachEmailIcon from "@mui/icons-material/AttachEmail";
+import VisibilityIcon from "@mui/icons-material/Visibility";
 import Avatar from "@mui/joy/Avatar";
 import Box from "@mui/joy/Box";
 import Button from "@mui/joy/Button";
@@ -15,6 +16,7 @@ import Option from "@mui/joy/Option";
 import Select from "@mui/joy/Select";
 import Sheet from "@mui/joy/Sheet";
 import Table from "@mui/joy/Table";
+
 import Typography from "@mui/joy/Typography";
 import * as React from "react";
 
@@ -22,7 +24,6 @@ import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import DeleteIcon from "@mui/icons-material/Delete";
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import SearchIcon from "@mui/icons-material/Search";
-import VisibilityIcon from "@mui/icons-material/Visibility";
 
 import { Tooltip } from "@mui/joy";
 
@@ -368,6 +369,7 @@ export default function NoticeTable() {
                   "Notice"
                 )}
               </th>
+              <th style={{ width: 80, padding: "12px 6px" }}></th>
               <th style={{ width: 90, padding: "12px 6px" }}>
                 {selected.length == 0 && (
                   <Link
@@ -446,13 +448,15 @@ export default function NoticeTable() {
                   <Typography level="title-sm" color="primary">
                     {row.id}
                   </Typography>
+                </td>
+                <td>
                   <Box display={"flex"} alignItems={"center"} gap={1}>
                     <Box display={"flex"} alignItems={"center"} gap={0.2}>
-                      <VisibilityIcon />
+                      <VisibilityIcon fontSize="small" color="disabled" />
                       <Typography level="body-sm">{3}</Typography>
                     </Box>
                     <Box display={"flex"} alignItems={"center"} gap={0.2}>
-                      <AttachEmailIcon />
+                      <AttachEmailIcon fontSize="small" color="disabled" />
                       <Typography level="body-sm">{3}</Typography>
                     </Box>
                   </Box>
@@ -460,7 +464,6 @@ export default function NoticeTable() {
                 <td>
                   <Typography level="body-xs">{row.date}</Typography>
                 </td>
-
                 <td>
                   <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}>
                     <Avatar size="sm">{row.customer.initial}</Avatar>

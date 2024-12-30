@@ -1,4 +1,3 @@
-import { CssBaseline, CssVarsProvider } from "@mui/joy";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import type { Metadata } from "next";
@@ -16,10 +15,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${GeistSans.variable} ${GeistMono.variable}`}>
-        <CssVarsProvider>
-          <CssBaseline />
-          {children}
-        </CssVarsProvider>
+        {children}
       </body>
     </html>
   );

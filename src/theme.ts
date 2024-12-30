@@ -1,6 +1,6 @@
 import { extendTheme } from "@mui/joy/styles";
 
-export const getTheme = extendTheme({
+export const customTheme = extendTheme({
   colorSchemes: {
     light: {
       palette: {
