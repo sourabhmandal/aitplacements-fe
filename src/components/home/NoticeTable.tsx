@@ -1,6 +1,5 @@
 import AttachEmailIcon from "@mui/icons-material/AttachEmail";
 import VisibilityIcon from "@mui/icons-material/Visibility";
-import Avatar from "@mui/joy/Avatar";
 import Box from "@mui/joy/Box";
 import Button from "@mui/joy/Button";
 import Checkbox from "@mui/joy/Checkbox";
@@ -8,7 +7,6 @@ import Divider from "@mui/joy/Divider";
 import FormControl from "@mui/joy/FormControl";
 import IconButton from "@mui/joy/IconButton";
 import Input from "@mui/joy/Input";
-import Link from "@mui/joy/Link";
 import Modal from "@mui/joy/Modal";
 import ModalClose from "@mui/joy/ModalClose";
 import ModalDialog from "@mui/joy/ModalDialog";
@@ -20,12 +18,8 @@ import Table from "@mui/joy/Table";
 import Typography from "@mui/joy/Typography";
 import * as React from "react";
 
-import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
-import DeleteIcon from "@mui/icons-material/Delete";
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import SearchIcon from "@mui/icons-material/Search";
-
-import { Tooltip } from "@mui/joy";
 
 const rows = [
   {
@@ -362,67 +356,14 @@ export default function NoticeTable() {
                   sx={{ verticalAlign: "text-bottom" }}
                 />
               </th>
-              <th style={{ width: 480, padding: "12px 6px" }}>
+              <th style={{ padding: "12px 6px" }}>
                 {selected.length > 0 ? (
                   <Typography>{selected.length} selected</Typography>
                 ) : (
                   "Notice"
                 )}
               </th>
-              <th style={{ width: 80, padding: "12px 6px" }}></th>
-              <th style={{ width: 90, padding: "12px 6px" }}>
-                {selected.length == 0 && (
-                  <Link
-                    onClick={() => setOrder(order === "asc" ? "desc" : "asc")}
-                    endDecorator={<ArrowDropDownIcon />}
-                    underline="none"
-                    color="primary"
-                    component="button"
-                    sx={[
-                      {
-                        fontWeight: "lg",
-                        "& svg": {
-                          transition: "0.2s",
-                          transform:
-                            order === "desc"
-                              ? "rotate(0deg)"
-                              : "rotate(180deg)",
-                        },
-                      },
-                      order === "desc"
-                        ? { "& svg": { transform: "rotate(0deg)" } }
-                        : { "& svg": { transform: "rotate(180deg)" } },
-                    ]}
-                  >
-                    Date
-                  </Link>
-                )}
-              </th>
-              <th
-                style={{
-                  width: 160,
-                  padding: selected.length == 0 ? "12px 6px" : "",
-                }}
-              >
-                {selected.length > 0 ? (
-                  <Box
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      my: "auto",
-                      justifyContent: "flex-end",
-                    }}
-                  >
-                    <Tooltip title="Delete">
-                      <IconButton size="sm" color="danger" variant="solid">
-                        <DeleteIcon />
-                      </IconButton>
-                    </Tooltip>
-                  </Box>
-                ) : (
-                  "Published By"
-                )}
-              </th>
+              <th style={{ width: 200, padding: "12px 6px" }}></th>
             </tr>
           </thead>
           <tbody>
@@ -450,31 +391,18 @@ export default function NoticeTable() {
                   </Typography>
                 </td>
                 <td>
-                  <Box display={"flex"} alignItems={"center"} gap={1}>
-                    <Box display={"flex"} alignItems={"center"} gap={0.2}>
-                      <VisibilityIcon fontSize="small" color="disabled" />
-                      <Typography level="body-sm">{3}</Typography>
+                  <Box display={"flex"} alignItems={"center"} gap={3}>
+                    <Box display={"flex"} alignItems={"center"} gap={1}>
+                      <Box display={"flex"} alignItems={"center"} gap={0.2}>
+                        <VisibilityIcon fontSize="small" color="disabled" />
+                        <Typography level="body-sm">{3}</Typography>
+                      </Box>
+                      <Box display={"flex"} alignItems={"center"} gap={0.2}>
+                        <AttachEmailIcon fontSize="small" color="disabled" />
+                        <Typography level="body-sm">{3}</Typography>
+                      </Box>
                     </Box>
-                    <Box display={"flex"} alignItems={"center"} gap={0.2}>
-                      <AttachEmailIcon fontSize="small" color="disabled" />
-                      <Typography level="body-sm">{3}</Typography>
-                    </Box>
-                  </Box>
-                </td>
-                <td>
-                  <Typography level="body-xs">{row.date}</Typography>
-                </td>
-                <td>
-                  <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}>
-                    <Avatar size="sm">{row.customer.initial}</Avatar>
-                    <div>
-                      <Typography level="body-xs">
-                        {row.customer.name}
-                      </Typography>
-                      <Typography level="body-xs">
-                        {row.customer.email}
-                      </Typography>
-                    </div>
+                    <Typography level="body-sm">{row.date}</Typography>
                   </Box>
                 </td>
               </tr>
