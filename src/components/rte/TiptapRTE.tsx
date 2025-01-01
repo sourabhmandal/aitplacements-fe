@@ -47,6 +47,7 @@ import css from "./editor.module.css";
 
 // import { TCreateNoticeRequest } from "@/app/api/notice/route";
 // import { CREATE_NOTICE_API } from "@/components/constants/backend-routes";
+import { UploadFilesModal } from "@/components/rte/UploadFilesModal";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CircularProgress } from "@mui/joy";
 import Placeholder from "@tiptap/extension-placeholder";
@@ -70,8 +71,6 @@ import {
   RichTextEditor,
   type RichTextEditorRef,
 } from "mui-tiptap";
-// import { useSession } from "next-auth/react";
-import { UploadFilesModal } from "@/components/rte/UploadFilesModal";
 import { Dispatch, SetStateAction, Suspense, useRef, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 // import useSWRMutation from "swr/mutation";

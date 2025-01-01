@@ -1,21 +1,11 @@
 import { Box, Typography } from "@mui/joy";
 import { cookies } from "next/headers";
+import CallbackPageClient from "./page.client";
 
-export default async function Home() {
+export default async function CallbackPage() {
   // Access localStorage here
   const cookieStore = await cookies();
-  const accessToken = cookieStore.get("accessToken")?.value;
-  if (accessToken) {
-    alert("Access Token: " + accessToken);
-    if (accessToken) {
-      // redirect to the dashboard page
-      window.location.href = "/home";
-    } else {
-      // rediret to the root
-      window.location.href = "/";
-    }
-  }
-  if (typeof window !== "undefined") return <></>;
+  const accessToken = cookieStore.get("AccessToken")?.value;
   return (
     <div>
       <Box
@@ -29,6 +19,7 @@ export default async function Home() {
       >
         <Typography level="h1">Logging You In...</Typography>
         <Typography level="h3">Please wait</Typography>
+        <CallbackPageClient accessToken={accessToken} />
       </Box>
     </div>
   );
