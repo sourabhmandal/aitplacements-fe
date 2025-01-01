@@ -1,16 +1,21 @@
 import { Box, Typography } from "@mui/joy";
+import { cookies } from "next/headers";
 
-export default function Home() {
-  // check if the user is already logged in
-  // access token is stored in the local storage
-  const accessToken = localStorage.getItem("AccessToken");
+export default async function Home() {
+  // Access localStorage here
+  const cookieStore = await cookies();
+  const accessToken = cookieStore.get("accessToken")?.value;
   if (accessToken) {
-    // redirect to the dashboard page
-    window.location.href = "/home";
-  } else {
-    // rediret to the root
-    window.location.href = "/";
+    alert("Access Token: " + accessToken);
+    if (accessToken) {
+      // redirect to the dashboard page
+      window.location.href = "/home";
+    } else {
+      // rediret to the root
+      window.location.href = "/";
+    }
   }
+  if (typeof window !== "undefined") return <></>;
   return (
     <div>
       <Box
