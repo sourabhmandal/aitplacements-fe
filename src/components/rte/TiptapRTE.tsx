@@ -366,7 +366,7 @@ export function TiptapRTE({
                       {option.title}
                     </AutocompleteOption>
                   )}
-                  sx={{ width: "100%" }}
+                  sx={{ width: 1 }}
                 />
                 <FormControl required size="sm">
                   <RichTextEditor

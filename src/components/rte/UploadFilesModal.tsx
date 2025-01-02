@@ -1,17 +1,9 @@
 "use client";
 // import { UploadFileResponse } from "@/app/api/upload/route";
-import CloseIcon from "@mui/icons-material/Close";
-import InsertDriveFileIcon from "@mui/icons-material/InsertDriveFile";
-import {
-  Box,
-  Card,
-  Divider,
-  Grid,
-  IconButton,
-  Modal,
-  Typography,
-} from "@mui/joy";
-import { CardMedia } from "@mui/material";
+import { useFileManagerStore } from "@/hooks/useFileManagerStore";
+import FileUploadRoudedIcon from "@mui/icons-material/FileUploadRounded";
+import { Box, Divider, Modal, Stack, Typography } from "@mui/joy";
+import { ButtonBase } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import { Dispatch, SetStateAction } from "react";
 import { useDropzone } from "react-dropzone";
@@ -20,10 +12,11 @@ import { useDropzone } from "react-dropzone";
 //   DELETE_UPLOAD_API,
 //   UPLOAD_FILE_API,
 // } from "../constants/backend-routes";
+import { formatBytes } from "@/common/toString";
 import { useToast } from "@/hooks/useToast";
+import { ExtendedFile } from "@/types/extendedFile";
 import { DialogTitle, ModalClose, ModalDialog, ModalOverflow } from "@mui/joy";
-import { useFormContext } from "react-hook-form";
-import { CreateNoticeFormData, FileData } from "./TiptapRTE";
+import { UploadProgressCard } from "./UploadProgressCard";
 // import {
 //   sendSwrDeleteRequest,
 //   sendSwrFileUploadRequest,
@@ -41,9 +34,11 @@ interface UploadFilesDialogProps {
 export function UploadFilesModal({ open, setOpen }: UploadFilesDialogProps) {
   const toast = useToast();
   const theme = useTheme();
-  const { watch, setValue } = useFormContext<CreateNoticeFormData>();
-  const files = watch("files");
-
+  // const { watch, setValue } = useFormContext<CreateNoticeFormData>();
+  const maxFileSize = 104857600; // 100MB = 100 * 1024 * 1024 = 104857600 bytes
+  const maxFilesAllowed = 20;
+  const appendFiles = useFileManagerStore((state) => state.appendFiles);
+  const files = useFileManagerStore((state) => state.files);
   // const {
   //   data: CreateUploadResponse,
   //   isMutating: CreateUploadLoading,
@@ -63,6 +58,7 @@ export function UploadFilesModal({ open, setOpen }: UploadFilesDialogProps) {
 
   // -- sync save on file upload and delete --
   const onDrop = async (droppedFiles: Array<File>) => {
+    appendFiles(droppedFiles);
     //   if (!noticeId)
     //     return toast.showToast("Please Add Notice Title First", null, "error");
     //   setIsLoadingSync("loading");
@@ -90,7 +86,10 @@ export function UploadFilesModal({ open, setOpen }: UploadFilesDialogProps) {
   // ----------------------------
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
-    maxFiles: 20,
+    maxFiles: maxFilesAllowed,
+    maxSize: maxFileSize,
+    noDragEventsBubbling: true, // Prevent bubbling of drag events
+    multiple: true,
     accept: {
       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [
         ".xlsx",
@@ -106,9 +105,22 @@ export function UploadFilesModal({ open, setOpen }: UploadFilesDialogProps) {
       "application/msword": [".doc", ".docx"],
       "application/zip": [".zip"],
       "text/csv": [".csv"],
-      "image/*": [".png", ".jpg", ".jpeg", ".gif"],
+      "image/*": [
+        ".png",
+        ".jpg",
+        ".jpeg",
+        ".gif",
+        ".svg",
+        ".webp",
+        ".bmp",
+        ".ico",
+      ],
     },
     onDrop,
+    onError: (error) => {
+      console.error("Error in file upload", error);
+      toast.showToast("Error in file upload", error.message, "error");
+    },
   });
 
   return (
@@ -133,180 +145,80 @@ export function UploadFilesModal({ open, setOpen }: UploadFilesDialogProps) {
           <DialogTitle>
             <Typography>Upload Attachments</Typography>
           </DialogTitle>
-
           <Box>
-            <div {...getRootProps()}>
-              <toast.ToastComponent />
+            <toast.ToastComponent />
+            <ButtonBase
+              sx={(theme) => ({
+                background: isDragActive ? "grey" : "white",
+                padding: theme.spacing(2),
+                height: 200,
+                width: 1,
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "center",
+                alignItems: "center",
+                border: `${theme.shape.borderRadius / 1.2}px dashed ${
+                  theme.palette.primary.light
+                }`,
+                cursor: "pointer",
+                marginBottom: theme.spacing(3),
+              })}
+              {...getRootProps()}
+            >
               <input
                 {...getInputProps()}
                 style={{
                   display: "none",
                 }}
               />
-              <div
-                style={{
-                  background: isDragActive ? "grey" : "white",
-                  height: 200,
-                  width: "100%",
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  border: "1px dashed #ddd",
-                  borderRadius: 10,
-                  cursor: "pointer",
-                }}
-              >
-                <Typography>
+              <FileUploadRoudedIcon fontSize="large" color={"action"} />
+              <Stack sx={{ alignItems: "center", gap: 0.3 }}>
+                <Typography level="title-sm" color="primary">
                   {isDragActive
                     ? "Drag the files here..."
-                    : "Drag 'n' Drop some files here..."}
+                    : "Drag 'n' Drop some files here"}
                 </Typography>
-              </div>
-            </div>
-
-            <Box py={2}>
-              <Typography level="body-xs">
-                {true
-                  ? "Syncing files..."
-                  : `${(files && files.length) ?? 0} files synced`}
-              </Typography>
-              {files &&
-                files.filter((f) => f.filetype.startsWith("image")).length >
-                  0 && (
-                  <Grid container spacing={2}>
-                    {files
-                      .filter((f) => f.filetype.startsWith("image"))
-                      .map((file: FileData) => (
-                        <Grid xs={4} sm={4} md={2} key={file.download}>
-                          <Card
-                            sx={{
-                              position: "relative",
-                              width: "100%",
-                              height: 150, // Adjust the height as needed
-                              overflow: "hidden",
-                            }}
-                          >
-                            {/* CardMedia for the image */}
-                            <CardMedia
-                              component="img"
-                              image={file.download}
-                              alt={file.filename}
-                              sx={{
-                                width: "100%",
-                                height: "100%",
-                                objectFit: "cover", // Ensures image covers the card while maintaining aspect ratio
-                              }}
-                            />
-
-                            {/* Close button in the top-right corner */}
-                            <IconButton
-                              // onClick={() => deleteUpload(file.filepath)}
-                              sx={{
-                                position: "absolute",
-                                top: 8,
-                                right: 8,
-                                backgroundColor: theme.palette.error.main, // Semi-transparent background
-                                color: theme.palette.getContrastText(
-                                  theme.palette.text.disabled
-                                ), // Red color for the icon
-                                "&:hover": {
-                                  backgroundColor: theme.palette.error.main, // Slightly darker red on hover
-                                },
-                              }}
-                              aria-label={`delete ${file.filename}`}
-                              size="sm"
-                            >
-                              <CloseIcon fontSize="small" />
-                            </IconButton>
-                          </Card>
-                        </Grid>
-                      ))}
-                  </Grid>
-                )}
+                <Divider sx={{ my: 1 }} />
+                <Typography level="body-sm">
+                  {!isDragActive &&
+                    `max ${maxFilesAllowed} files, max ${formatBytes(
+                      maxFileSize
+                    )} each`}
+                </Typography>
+                <Typography
+                  level="body-sm"
+                  sx={{
+                    px: 1,
+                    py: 0.2,
+                    border: 1,
+                    borderColor: "divider",
+                    borderRadius: 10,
+                    backgroundColor: "divider",
+                  }}
+                >
+                  {!isDragActive &&
+                    ".pdf .doc .docx .xls .xlsx .ppt .pptx .zip .jpg .jpeg .png .gif .csv"}
+                </Typography>
+              </Stack>
+            </ButtonBase>
+            <Stack sx={{ gap: 1, width: 1 }}>
+              <Box display={"flex"} gap={2}>
+                <Typography level="body-xs">
+                  {`Total Files: ${files.length}`}
+                </Typography>
+                <Typography level="body-xs">
+                  {`Total Size:
+                  ${formatBytes(
+                    files.reduce((acc, f) => acc + f.file.size, 0)
+                  )}`}
+                </Typography>
+              </Box>
 
               {files &&
-                files.filter((f) => !f.filetype.startsWith("image")).length >
-                  0 && (
-                  <Box py={2}>
-                    <Divider />
-                  </Box>
-                )}
-
-              {files &&
-                files.filter((f) => !f.filetype.startsWith("image")).length >
-                  0 && (
-                  <Grid container spacing={2} p={2}>
-                    <Grid
-                      xs={4}
-                      sm={4}
-                      md={3}
-                      sx={{
-                        p: 2,
-                        position: "relative",
-                        borderColor: "divider",
-                        border: 1,
-                        borderRadius: 1,
-                        display: "flex",
-                        my: "auto",
-                      }}
-                    >
-                      {files
-                        .filter((f) => !f.filetype.startsWith("image"))
-                        .map((file: FileData) => (
-                          <Box key={file.filepath}>
-                            <IconButton
-                              // onClick={() => deleteUpload(file.filepath)}
-                              sx={{
-                                position: "absolute",
-                                top: 8, // Distance from the top
-                                right: 8, // Distance from the right
-                                backgroundColor: theme.palette.error.main,
-                                color: theme.palette.getContrastText(
-                                  theme.palette.text.disabled
-                                ), // Red color for the icon
-                                "&:hover": {
-                                  backgroundColor: theme.palette.error.main, // Slightly darker red on hover
-                                },
-                              }}
-                              size="sm"
-                            >
-                              <CloseIcon fontSize="small" />
-                            </IconButton>
-                            <Box
-                              display="flex"
-                              alignItems="center" // Center the items vertically
-                              gap={1} // Space between the icon and the text
-                            >
-                              <InsertDriveFileIcon
-                                color="action"
-                                fontSize="large"
-                              />
-                              <Box>
-                                <Typography level="body-xs">
-                                  {`${
-                                    file.filename.length > 18
-                                      ? file.filename
-                                          .split(".")
-                                          .slice(0, -1)
-                                          .join()
-                                          .substring(0, 18)
-                                      : file.filename
-                                          .split(".")
-                                          .slice(0, -1)
-                                          .join()
-                                  }... .${file.filename.split(".").pop()}`}
-                                </Typography>
-                                <Typography level="body-xs">
-                                  {file.filetype.substring(0, 25)}
-                                </Typography>
-                              </Box>
-                            </Box>
-                          </Box>
-                        ))}
-                    </Grid>
-                  </Grid>
-                )}
-            </Box>
+                files.map((file: ExtendedFile) => (
+                  <UploadProgressCard {...file} key={file.id} />
+                ))}
+            </Stack>
           </Box>
         </ModalDialog>
       </ModalOverflow>

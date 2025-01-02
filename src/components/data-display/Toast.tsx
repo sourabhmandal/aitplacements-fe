@@ -58,7 +58,7 @@ export function Toast({ type = "info", message, setMessage }: IToast) {
         })
       }
     >
-      <Alert severity={type} variant="filled" sx={{ width: "100%" }}>
+      <Alert severity={type} variant="filled" sx={{ width: 1 }}>
         <Box display="flex" flexDirection="column">
           <Typography variant="body1">{message.messageTitle}</Typography>
           <Typography variant="body2" color={getSubtitleColor()}>

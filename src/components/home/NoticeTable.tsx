@@ -289,7 +289,7 @@ export default function NoticeTable() {
       </Sheet>
       <Box
         sx={{
-          width: "100%",
+          width: 1,
           display: { xs: "none", md: "flex" },
           textAlign: "center",
           padding: "12px 6px",
@@ -311,7 +311,7 @@ export default function NoticeTable() {
         variant="plain"
         sx={{
           display: { xs: "none", sm: "initial" },
-          width: "100%",
+          width: 1,
           borderRadius: "sm",
           flexShrink: 1,
           overflow: "auto",
