@@ -1,18 +1,15 @@
 import BrightnessAutoRoundedIcon from "@mui/icons-material/BrightnessAutoRounded";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
-import EventIcon from "@mui/icons-material/Event";
 import GroupRoundedIcon from "@mui/icons-material/GroupRounded";
 import HomeRoundedIcon from "@mui/icons-material/HomeRounded";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded";
-import QuestionAnswerRoundedIcon from "@mui/icons-material/QuestionAnswerRounded";
 import SettingsRoundedIcon from "@mui/icons-material/SettingsRounded";
 import VideoLibraryIcon from "@mui/icons-material/VideoLibrary";
 import Avatar from "@mui/joy/Avatar";
 import Box from "@mui/joy/Box";
 import Button from "@mui/joy/Button";
 import Card from "@mui/joy/Card";
-import Chip from "@mui/joy/Chip";
 import Divider from "@mui/joy/Divider";
 import GlobalStyles from "@mui/joy/GlobalStyles";
 import IconButton from "@mui/joy/IconButton";
@@ -151,29 +148,6 @@ export default function Sidebar() {
               </ListItemContent>
             </ListItemButton>
           </ListItem>
-          <ListItem>
-            <ListItemButton>
-              <EventIcon />
-              <ListItemContent>
-                <Typography level="title-sm">Calender</Typography>
-              </ListItemContent>
-            </ListItemButton>
-          </ListItem>
-          <ListItem>
-            <ListItemButton
-              role="menuitem"
-              component="a"
-              href="/joy-ui/getting-started/templates/messages/"
-            >
-              <QuestionAnswerRoundedIcon />
-              <ListItemContent>
-                <Typography level="title-sm">Messages</Typography>
-              </ListItemContent>
-              <Chip size="sm" color="primary" variant="solid">
-                4
-              </Chip>
-            </ListItemButton>
-          </ListItem>
           <ListItem nested>
             <Toggler
               renderToggle={({ open, setOpen }) => (
@@ -237,7 +211,7 @@ export default function Sidebar() {
           <ListItem>
             <ListItemButton>
               <SettingsRoundedIcon />
-              Profile Settings
+              Settings
             </ListItemButton>
           </ListItem>
         </List>

@@ -238,7 +238,10 @@ export default function NoticeTable() {
         <Select
           size="sm"
           placeholder="Filter by time"
-          slotProps={{ button: { sx: { whiteSpace: "nowrap" } } }}
+          defaultValue={"all"}
+          slotProps={{
+            button: { sx: { whiteSpace: "nowrap", minWidth: 100 } },
+          }}
         >
           <Option value="all">All</Option>
           <Option value="last_month">Last Month</Option>
@@ -246,7 +249,14 @@ export default function NoticeTable() {
         </Select>
       </FormControl>
       <FormControl size="sm">
-        <Select size="sm" placeholder="Filter by status">
+        <Select
+          size="sm"
+          defaultValue={"all"}
+          placeholder="Filter by status"
+          slotProps={{
+            button: { sx: { whiteSpace: "nowrap", minWidth: 100 } },
+          }}
+        >
           <Option value="all">All</Option>
           <Option value="refund">Published</Option>
           <Option value="purchase">Drafted</Option>
